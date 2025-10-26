@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mat Salleh: Wira dari Sugut</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .content-overlay {
+            position: absolute;
+            width: 100%;
+            padding: 40px 60px;
+            max-height: 45vh;
+            overflow-y: auto;
+        }
+
+        .content-overlay.top {
+            top: 80px;
+        }
+
+        .content-overlay.bottom {
+            bottom: 100px;
+        }
+
+        .content-overlay.center {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .content-overlay::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content-overlay::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .content-overlay::-webkit-scrollbar-thumb {
+            background: rgba(255, 215, 0, 0.5);
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #FFD700;
+            font-size: 4.5em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 1), 
+                         0 0 30px rgba(0, 0, 0, 0.9),
+                         -2px -2px 5px rgba(0, 0, 0, 0.8);
+            text-align: center;
+        }
+
+        h2 {
+            color: #FFD700;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 1), 
+                         0 0 25px rgba(0, 0, 0, 0.9),
+                         -2px -2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .subtitle {
+            color: #FFF;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-style: italic;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 1), 
+                         0 0 20px rgba(0, 0, 0, 0.9),
+                         -2px -2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        p {
+            color: #FFF;
+            font-size: 1.5em;
+            line-height: 1.9;
+            margin-bottom: 15px;
+            text-align: justify;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 1), 
+                         0 0 15px rgba(0, 0, 0, 0.9),
+                         -1px -1px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .quote {
+            color: #FFD700;
+            font-style: italic;
+            font-size: 1.7em;
+            margin: 20px 0;
+            padding-left: 20px;
+            border-left: 4px solid #FFD700;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 1), 
+                         0 0 20px rgba(0, 0, 0, 0.9);
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        button {
+            background: rgba(255, 215, 0, 0.95);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        button:hover {
+            background: #FFD700;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        button:disabled {
+            background: rgba(128, 128, 128, 0.5);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .page-indicator {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #FFD700;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+            z-index: 1000;
+        }
+
+        .nilai-murni {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.6);
+        }
+
+        .nilai-murni h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 1);
+        }
+
+        .nilai-murni ul {
+            color: #FFF;
+            margin-left: 20px;
+        }
+
+        .nilai-murni li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+            font-size: 1.1em;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 1);
+        }
+
+        @media (max-width: 768px) {
+            .content-overlay {
+                padding: 25px 30px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            p {
+                font-size: 1.1em;
+            }
+
+            button {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-indicator">Halaman <span id="currentPage">1</span> / 7</div>
+
+    <!-- Halaman Muka -->
+    <div class="page active" style="background-image: url('https://i.postimg.cc/RFnfVD01/Generated-Image-October-26-2025-3-46PM.png');">
+        <div class="content-overlay center">
+            <h1>🗡️ MAT SALLEH 🗡️</h1>
+            <div class="subtitle">Wira dari Sugut</div>
+            <p style="text-align: center; margin: 30px 0; font-size: 1.3em;">
+                <strong>Genre:</strong> Cerita Sejarah / Patriotik<br>
+                <strong>Lokasi:</strong> Sugut, Sandakan & Tambunan, Sabah<br>
+                <strong>Tahun:</strong> 1894 – 1900
+            </p>
+            <p style="text-align: center; font-size: 1.5em; color: #FFD700; margin-top: 40px;">
+                "Selagi maruah dan keadilan dijunjung, nama Mat Salleh tidak akan pernah hilang dari bumi Borneo."
+            </p>
+        </div>
+    </div>
+
+    <!-- Bab 1 -->
+    <div class="page" style="background-image: url('https://i.postimg.cc/9M33q6L5/Generated-Image-October-26-2025-3-39PM.png');">
+        <div class="content-overlay bottom">
+            <h2>Bab 1: Pemimpin yang Dihormati</h2>
+            <p>Di tebing Sungai Sugut, Sabah, hiduplah seorang pemimpin tempatan yang disegani, Mat Salleh, anak kepada seorang ketua masyarakat Suluk. Beliau dikenali sebagai berani, bijak, dan adil terhadap rakyatnya. Penduduk Sugut menghormatinya kerana sering menentang kezaliman pegawai British.</p>
+            <p>Namun, ketenangan hidup mereka mula berubah apabila Syarikat Borneo Utara British (SBUB) mengambil alih pentadbiran negeri. SBUB mula memperkenalkan peraturan baharu yang menekan rakyat tempatan.</p>
+            <p class="quote">"Mereka datang bukan untuk membantu, tetapi untuk menguasai," kata Mat Salleh sambil memandang jauh ke arah sungai yang tenang.</p>
+        </div>
+    </div>
+
+    <!-- Bab 2 -->
+    <div class="page" style="background-image: url('https://i.postimg.cc/HsvhMGLS/Generated-Image-October-26-2025-3-40PM.png');">
+        <div class="content-overlay top">
+            <h2>Bab 2: Cukai dan Kezaliman</h2>
+            <p>SBUB menghadapi masalah kewangan selepas membina landasan kereta api dari Teluk Brunei ke pelabuhan Cowie dan talian telegraf dari Labuan ke Sandakan. Untuk menampung kos besar itu, mereka memperkenalkan cukai baharu yang membebankan rakyat.</p>
+            <p>Rakyat dikenakan cukai kepala, cukai beras, cukai barang dagangan, dan cukai lesen perahu. Lebih malang, pengutip cukai bertindak kasar dan menindas rakyat sesuka hati.</p>
+            <p class="quote">"Kita bekerja siang malam mencari rezeki, tapi mereka rampas hasilnya dengan alasan cukai!" keluh seorang penduduk kepada Mat Salleh.</p>
+            <p>Mat Salleh tidak sanggup melihat rakyatnya menderita. Beliau mula merancang untuk menentang SBUB secara terbuka.</p>
+        </div>
+    </div>
+
+    <!-- Bab 3 -->
+    <div class="page" style="background-image: url('https://i.postimg.cc/QMJgp5bs/Generated-Image-October-26-2025-3-42PM.png');">
+        <div class="content-overlay bottom">
+            <h2>Bab 3: Semangat Jihad yang Membara</h2>
+            <p>Selain menentang penindasan ekonomi, perjuangan Mat Salleh juga didorong oleh semangat jihad. Beliau mendapat inspirasi daripada perjuangan orang Sulu di selatan Filipina yang bangkit menentang penjajah Sepanyol atas nama Islam.</p>
+            <p>Seorang pegawai SBUB, Alexander Cook, bahkan menganggap Mat Salleh sebagai "Mahadi Baru." Alat kebesaran Mat Salleh juga mengandungi tulisan dan lambang Islam, menggambarkan hasratnya untuk menegakkan keadilan dan meninggikan syiar Islam.</p>
+            <p class="quote">"Perjuangan ini bukan hanya tentang tanah, tetapi tentang maruah dan agama kita," ujar Mat Salleh dengan tenang.</p>
+            <p>Semangat jihad ini membuatkan British semakin takut akan pengaruh Mat Salleh terhadap masyarakat Islam di Sabah.</p>
+        </div>
+    </div>
+
+    <!-- Bab 4 -->
+    <div class="page" style="background-image: url('https://i.postimg.cc/9Mz4rqgB/Generated-Image-October-26-2025-3-43PM.png');">
+        <div class="content-overlay top">
+            <h2>Bab 4: Darah di Sungai Sugut</h2>
+            <p>Pada tahun 1894, tercetus satu peristiwa yang menjadi titik mula penentangan terbuka. Pengikut Mat Salleh telah dituduh membunuh dua orang pedagang Dayak di Sungai Sugut.</p>
+            <p>SBUB menuntut agar Mat Salleh menyerahkan empat orang pengikutnya, tetapi beliau enggan kerana percaya mereka tidak bersalah. Sebaliknya, beliau memberikan perlindungan kepada mereka sebagai tanda kesetiaan terhadap rakyatnya.</p>
+            <p class="quote">"Aku tidak akan serahkan mereka kepada kezaliman!" tegas Mat Salleh.</p>
+            <p>Tindakan itu menyebabkan British marah besar. Hubungan antara Mat Salleh dan SBUB semakin tegang, dan perang tidak dapat dielakkan.</p>
+        </div>
+    </div>
+
+    <!-- Bab 5 -->
+    <div class="page" style="background-image: url('https://i.postimg.cc/3wt9DVYY/Generated-Image-October-26-2025-3-44PM.png');">
+        <div class="content-overlay bottom">
+            <h2>Bab 5: Maruah yang Dihina, Semangat yang Kekal</h2>
+            <p>Pada 17 Ogos 1895, Mat Salleh bersama ketua-ketua tempatan berlayar ke Buli Sim-Sim, Sandakan untuk bertemu Gabenor SBUB, C.V. Creagh, bagi membincangkan isu cukai dan kezaliman pegawai British. Namun, Gabenor tiada di tempatnya. Pegawai British yang bertugas tidak melayan rombongan Mat Salleh.</p>
+            <p>Mereka terpaksa menunggu di muara selama dua hari tanpa dihiraukan. Perbuatan itu dianggap penghinaan besar terhadap maruah Mat Salleh sebagai pemimpin tempatan.</p>
+            <p class="quote">"Jika mereka tidak menghormati kita, biarlah kita pertahankan maruah dengan darah!" laung Mat Salleh kepada pengikutnya.</p>
+            <p>Dari detik itu, Mat Salleh bangkit memimpin penentangan bersenjata terhadap SBUB. Walaupun akhirnya beliau gugur dalam pertempuran di Tambunan pada tahun 1900, semangat perjuangannya terus hidup dalam hati rakyat Sabah.</p>
+        </div>
+    </div>
+
+    <!-- Epilog -->
+    <div class="page" style="background-image: linear-gradient(135deg, #2c4a3d 0%, #4a7c59 100%);">
+        <div class="content-overlay center">
+            <h2 style="text-align: center;">Epilog: Wira Tanah Borneo</h2>
+            <p>Mat Salleh bukan sekadar pejuang tempatan — beliau adalah simbol keberanian rakyat Sabah yang menentang penjajahan dan kezaliman. Perjuangannya berasaskan agama, maruah, dan kebebasan.</p>
+            <p class="quote" style="border: none; padding: 0; text-align: center;">"Selagi maruah dan keadilan dijunjung, nama Mat Salleh tidak akan pernah hilang dari bumi Borneo."</p>
+            
+            <div class="nilai-murni">
+                <h3>🌟 Nilai & Pengajaran Cerita</h3>
+                <ul>
+                    <li><strong>Keberanian menentang kezaliman</strong> – Mat Salleh tidak tunduk kepada penjajah.</li>
+                    <li><strong>Semangat jihad dan keagamaan</strong> – Berjuang demi menegakkan keadilan dan agama Islam.</li>
+                    <li><strong>Cinta kepada rakyat</strong> – Membela nasib penduduk yang ditindas.</li>
+                    <li><strong>Maruah pemimpin tempatan</strong> – Menjaga harga diri dan kedaulatan bangsa.</li>
+                    <li><strong>Perpaduan dalam perjuangan</strong> – Rakyat bersatu menentang SBUB demi kebebasan.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button id="prevBtn" onclick="changePage(-1)">⬅ Sebelum</button>
+        <button id="nextBtn" onclick="changePage(1)">Seterusnya ➡</button>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const totalPages = pages.length;
+
+        function showPage(n) {
+            if (n >= totalPages) {
+                currentPage = totalPages - 1;
+            } else if (n < 0) {
+                currentPage = 0;
+            } else {
+                currentPage = n;
+            }
+
+            pages.forEach((page, index) => {
+                page.classList.remove('active');
+                if (index === currentPage) {
+                    page.classList.add('active');
+                }
+            });
+
+            document.getElementById('currentPage').textContent = currentPage + 1;
+            document.getElementById('prevBtn').disabled = currentPage === 0;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages - 1;
+        }
+
+        function changePage(direction) {
+            showPage(currentPage + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                changePage(-1);
+            } else if (e.key === 'ArrowRight') {
+                changePage(1);
+            }
+        });
+
+        // Initialize
+        showPage(0);
+    </script>
+</body>
+</html>
